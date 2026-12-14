@@ -1,0 +1,27 @@
+name: Windows build
+on:
+  push:
+    paths:
+      - 'Windows/**'
+      - '.github/workflows/windows-build.yml'
+  pull_request:
+    paths:
+      - 'Windows/**'
+      - '.github/workflows/windows-build.yml'
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Build WPF app
+        run: dotnet build Windows/Monterssh.Windows/Monterssh.Windows.csproj -c Release
+      - name: Publish portable app
+        run: dotnet publish Windows/Monterssh.Windows/Monterssh.Windows.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o Windows/dist/win-x64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Monterssh-Windows-x64
+          path: Windows/dist/win-x64/Monterssh.exe
