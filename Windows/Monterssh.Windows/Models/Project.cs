@@ -9,7 +9,7 @@ public sealed class Project
  [JsonPropertyName("port")] public int Port { get; set; }=22;
  [JsonPropertyName("rsa")] public string Rsa { get; set; }="id_rsa";
  [JsonPropertyName("mount_point")] public string MountPoint { get; set; }="";
- public string Group { get; set; }="Работа"; public bool Favorite { get; set; } public string HostAlias { get; set; }="";
+ public string Group { get; set; }="Работа"; public bool Favorite { get; set; } [JsonPropertyName("host_alias")] public string HostAlias { get; set; }="";
  [JsonIgnore] public string DriveLetter { get; set; }="";
  [JsonIgnore] public bool IsConnected=>!string.IsNullOrWhiteSpace(DriveLetter);
  public Project Copy()=>(Project)MemberwiseClone();
