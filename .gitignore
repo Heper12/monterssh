@@ -3,3 +3,5 @@ data.json
 dist/
 .DS_Store
 .swiftpm/
+bin/
+obj/
