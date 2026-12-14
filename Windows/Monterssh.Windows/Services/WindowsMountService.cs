@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.ComponentModel;
 using System.Runtime.InteropServices;
+using System.IO;
 using Monterssh.Windows.Models;
 namespace Monterssh.Windows.Services;
 public sealed class WindowsMountService
