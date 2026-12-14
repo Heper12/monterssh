@@ -24,8 +24,7 @@ public sealed class WindowsMountService
   var host=string.IsNullOrWhiteSpace(project.HostAlias)?project.Host:project.HostAlias;
   var defaultKey=string.IsNullOrWhiteSpace(project.Rsa)||project.Rsa.Equals("id_rsa",StringComparison.OrdinalIgnoreCase)||project.Rsa.Equals("id_rsa.pub",StringComparison.OrdinalIgnoreCase);
   if(!defaultKey&&string.IsNullOrWhiteSpace(project.HostAlias))throw new InvalidOperationException("Для нестандартного ключа создайте SSH Host alias в %USERPROFILE%\\.ssh\\config.");
-  var keyMode=defaultKey;
-  var prefix=keyMode?"sshfs.kr":"sshfs.r";
+  var prefix="sshfs.kr";
   var unc=$@"\\{prefix}\{project.Username}@{host}!{project.Port}{remotePath}";
   var result=await RunAsync("net.exe",["use",drive,unc,"/persistent:no"],token,TimeSpan.FromSeconds(45));
   if(result.Code!=0)throw new InvalidOperationException(Explain(result.Output,result.Code));
